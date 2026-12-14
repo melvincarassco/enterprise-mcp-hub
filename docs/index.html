@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise MCP Hub — Zendesk, Salesforce &amp; Zapier</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #192442;
+      --border: #26355d;
+      --text: #e6ecf8;
+      --muted: #9aa9cc;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .badge.green { color: var(--green); }
+    .badge.amber { color: var(--amber); }
+    h1 {
+      font-size: 2.2rem;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 1.25rem;
+      max-width: 780px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #081124;
+      border-color: var(--accent);
+    }
+    h2 {
+      font-size: 1.4rem;
+      margin: 2.25rem 0 0.85rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+    }
+    td { color: var(--muted); }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    code {
+      background: var(--surface-2);
+      color: var(--green);
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.86rem;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">MCP 2.x (stdio JSON-RPC)</span>
+        <span class="badge green">MOCK_MODE=true (Zero API Keys)</span>
+        <span class="badge amber">Guarded Idempotent Writes</span>
+        <span class="badge">LangGraph + Ollama (qwen3)</span>
+      </div>
+      <h1>Enterprise MCP Hub</h1>
+      <p class="subtitle">
+        A standard Model Context Protocol (MCP) hub unifying <strong>Salesforce</strong>,
+        <strong>Zendesk</strong>, and <strong>Zapier</strong> behind canonical schemas,
+        read vs. guarded-write separation with SQLite idempotency keys, and a local
+        LangGraph + Ollama client.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/melvincarassco/enterprise-mcp-hub">View on GitHub</a>
+        <a class="btn" href="#architecture">Architecture</a>
+        <a class="btn" href="#tools">Tool Catalog</a>
+        <a class="btn" href="#quickstart">Quickstart</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>1. Canonical Schemas</h3>
+        <p>Vendor-agnostic <code>CustomerRecord</code>, <code>SupportTicket</code>, and <code>Customer360View</code> models normalize Salesforce &amp; Zendesk payloads.</p>
+      </div>
+      <div class="card">
+        <h3>2. Guarded Writes</h3>
+        <p>Write tools enforce <code>idempotency_key</code> + <code>confirm_write=True</code>, returning safe <code>dry_run</code> previews by default.</p>
+      </div>
+      <div class="card">
+        <h3>3. Mock &amp; HTTP Stubs</h3>
+        <p>Run 100% locally with <code>MOCK_MODE=true</code> or switch to credentialed <code>httpx</code> REST adapters for live sandboxes.</p>
+      </div>
+      <div class="card">
+        <h3>4. LangGraph + qwen3</h3>
+        <p>Discovers MCP tools over <code>stdio</code> and gates writes through LangGraph <code>interrupt()</code> HITL approval.</p>
+      </div>
+    </section>
+
+    <h2 id="architecture">Architecture</h2>
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart TD
+    User["User / CLI Prompt"] --> LG["LangGraph Client Agent (Ollama qwen3)"]
+    LG -->|"Read calls (readOnlyHint=true)"| ReadNode["read_tools (ToolNode)"]
+    LG -->|"Write calls (readOnlyHint=false)"| HITL["write_approval_gate (HITL interrupt)"]
+    HITL -->|"Approved"| WriteNode["write_tools (ToolNode)"]
+    HITL -->|"Denied"| LG
+    ReadNode -->|"MCP stdio JSON-RPC"| Hub["Enterprise MCP Hub (MCPServer)"]
+    WriteNode -->|"MCP stdio JSON-RPC"| Hub
+
+    subgraph HubCore ["Enterprise MCP Hub"]
+        Hub --> ReadTools["Read Tools: sf_get_customer, zd_list_tickets, zd_get_ticket, hub_get_customer_360"]
+        Hub --> Guard["GuardrailEngine + IdempotencyStore (SQLite SHA-256)"]
+        Guard -->|"confirm_write=false"| DryRun["Dry-Run Preview"]
+        Guard -->|"Duplicate key + same payload"| Replay["Cached Replay"]
+        Guard -->|"confirm_write=true + new key"| WriteTools["Guarded Writes: zd_create_ticket, zd_add_ticket_comment, sf_update_customer_tier, zapier_trigger_workflow"]
+    end
+
+    ReadTools --> Reg["AdapterRegistry (MOCK_MODE=true | false)"]
+    WriteTools --> Reg
+    Reg --> SF["Salesforce (Mock / REST v61.0)"]
+    Reg --> ZD["Zendesk (Mock / Support API v2)"]
+    Reg --> ZAP["Zapier (Mock / Catch Hook)"]
+      </div>
+    </div>
+
+    <h2 id="tools">MCP Tool Catalog</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Mode</th>
+          <th>Target</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>sf_get_customer</code></td><td>Read (<code>readOnlyHint=true</code>)</td><td>Salesforce</td><td>Look up canonical <code>CustomerRecord</code></td></tr>
+        <tr><td><code>zd_list_tickets</code></td><td>Read (<code>readOnlyHint=true</code>)</td><td>Zendesk</td><td>List canonical <code>SupportTicket</code>s</td></tr>
+        <tr><td><code>zd_get_ticket</code></td><td>Read (<code>readOnlyHint=true</code>)</td><td>Zendesk</td><td>Fetch a single <code>SupportTicket</code></td></tr>
+        <tr><td><code>hub_get_customer_360</code></td><td>Read (<code>readOnlyHint=true</code>)</td><td>Cross-System</td><td>Merge Salesforce CRM + Zendesk tickets</td></tr>
+        <tr><td><code>hub_get_audit_log</code></td><td>Read (<code>readOnlyHint=true</code>)</td><td>Hub</td><td>Inspect recent read/write audit trail</td></tr>
+        <tr><td><code>zd_create_ticket</code></td><td>Guarded Write (<code>idempotentHint=true</code>)</td><td>Zendesk</td><td>Create ticket (requires <code>idempotency_key</code> &amp; <code>confirm_write</code>)</td></tr>
+        <tr><td><code>zd_add_ticket_comment</code></td><td>Guarded Write (<code>idempotentHint=true</code>)</td><td>Zendesk</td><td>Add internal/public note &amp; optional status update</td></tr>
+        <tr><td><code>sf_update_customer_tier</code></td><td>Guarded Write (<code>idempotentHint=true</code>)</td><td>Salesforce</td><td>Update commercial tier or account status</td></tr>
+        <tr><td><code>zapier_trigger_workflow</code></td><td>Guarded Write (<code>idempotentHint=true</code>)</td><td>Zapier</td><td>Dispatch Zapier Catch Hook automation</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="quickstart">Quickstart</h2>
+    <pre><code># 1. Install dependencies
+uv sync
+cp .env.example .env
+
+# 2. Run tests, lint, and strict typechecking (zero API keys needed)
+uv run pytest -v
+uv run ruff check .
+uv run mypy src
+
+# 3. Run the LangGraph + Ollama (qwen3) MCP client demo
+ollama pull qwen3
+MOCK_MODE=true uv run enterprise-mcp-demo</code></pre>
+
+    <footer>
+      Built by <a href="https://github.com/melvincarassco">Melvin Carassco</a> · MIT License
+    </footer>
+  </div>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "dark" });
+  </script>
+</body>
+</html>
